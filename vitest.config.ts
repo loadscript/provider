@@ -26,7 +26,10 @@ export default defineConfig({
             }
         },
         globals: true,
-        setupFiles: [fileURLToPath(new URL('../../../vitest.setup.ts', import.meta.url))],
+        // Depth-independent: the setup file sits beside this config, so the
+        // same path works in the monorepo and when this package is the
+        // standalone loadscript/provider repo root (../../../ would overshoot).
+        setupFiles: [fileURLToPath(new URL('./vitest.setup.ts', import.meta.url))],
         include: ['src/**/*.{test,spec}.{ts,tsx}']
     }
 });

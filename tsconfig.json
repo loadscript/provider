@@ -22,6 +22,11 @@
         "lib": ["decorators", "dom", "es5", "scripthost", "es2015.collection"],
         "types": ["node", "vite/client", "vitest/globals"]
     },
-    "exclude": ["node_modules", "Temp", "**/*.test.ts", "**/*.test.tsx", "**/dist/*", "**/lib/*"],
+    // vitest.setup.ts is consumed only by vitest's transform pipeline (no tsc
+    // import reaches it) and leans on ES2021 globals (WeakRef,
+    // FinalizationRegistry) the mirrored lib list lacks — the same effective
+    // coverage as packages/presource/core and react, whose include keeps their
+    // copies of the setup file out of the program.
+    "exclude": ["node_modules", "Temp", "vitest.setup.ts", "**/*.test.ts", "**/*.test.tsx", "**/dist/*", "**/lib/*"],
     "include": ["*.ts", "*.tsx", "**/*.ts", "**/*.tsx"]
 }
