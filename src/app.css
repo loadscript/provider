@@ -1,0 +1,176 @@
+/* The monitor skin — plain CSS, no framework (R3: minimal clean styling).
+   Dark palette matching the document scaffolding in index.html. */
+
+.monitor {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    background: #10141c;
+    color: #e6e9f0;
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 14px;
+}
+
+.monitor__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.monitor__title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* Connection status indicator: dot + label, colored by lifecycle state. */
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #9aa3b2;
+}
+
+.status__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #9aa3b2;
+}
+
+.status--open .status__dot {
+    background: #3fb96a;
+}
+
+.status--connecting .status__dot {
+    background: #d9a514;
+}
+
+.status--closed .status__dot {
+    background: #d9534f;
+}
+
+.monitor__base {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.monitor__label {
+    font-size: 12px;
+    color: #9aa3b2;
+}
+
+.monitor__input {
+    flex: 1;
+    min-width: 220px;
+    padding: 6px 8px;
+    border: 1px solid #2a3140;
+    border-radius: 6px;
+    background: #171c26;
+    color: #e6e9f0;
+    font: inherit;
+}
+
+.monitor__connect {
+    padding: 6px 12px;
+    border: 1px solid #2a3140;
+    border-radius: 6px;
+    background: #1f2634;
+    color: #e6e9f0;
+    font: inherit;
+    cursor: pointer;
+}
+
+.monitor__connect:hover {
+    background: #273044;
+}
+
+.monitor__list {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.monitor__empty {
+    margin: 0;
+    padding: 24px 0;
+    text-align: center;
+    color: #9aa3b2;
+}
+
+/* One captured request/response pair. */
+.entry {
+    border: 1px solid #2a3140;
+    border-radius: 6px;
+    background: #151a24;
+}
+
+.entry__summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 8px 10px;
+    cursor: pointer;
+    list-style-position: inside;
+}
+
+.entry__time {
+    font-variant-numeric: tabular-nums;
+    color: #9aa3b2;
+}
+
+.badge {
+    padding: 1px 7px;
+    border-radius: 10px;
+    background: #232b3a;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.badge--ok {
+    background: #1d3a2a;
+    color: #7fe0a3;
+}
+
+.badge--warn {
+    background: #3d3417;
+    color: #ecd06a;
+}
+
+.badge--error {
+    background: #43222a;
+    color: #f09a9a;
+}
+
+.entry__body {
+    padding: 0 10px 10px;
+}
+
+.entry__section {
+    margin: 8px 0 4px;
+    font-size: 12px;
+    color: #9aa3b2;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.entry__json {
+    margin: 0;
+    padding: 8px;
+    border-radius: 6px;
+    background: #10141c;
+    overflow-x: auto;
+    font-family: ui-monospace, 'Cascadia Mono', Menlo, monospace;
+    font-size: 12px;
+    white-space: pre-wrap;
+    word-break: break-word;
+}

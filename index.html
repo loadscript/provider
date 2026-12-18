@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="theme-color" content="#10141c" />
+        <meta name="description" content="Live request/response monitor for the typecrate provider." />
+        <title>Provider Monitor</title>
+        <style>
+            /* Document scaffolding ONLY — the monitor skin owns palette and form
+               controls (src/app.css). Height chain so #root fills the viewport. */
+            html,
+            body,
+            #root {
+                height: 100%;
+            }
+            *,
+            *::before,
+            *::after {
+                box-sizing: border-box;
+            }
+            :root {
+                color-scheme: dark;
+            }
+            body {
+                margin: 0;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="root"></div>
+        <script type="module" src="/src/main.tsx"></script>
+    </body>
+</html>

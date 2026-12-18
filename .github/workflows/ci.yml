@@ -1,0 +1,79 @@
+# Typecheck, test, and build the provider monitor UI; on a push to main, publish
+# the built `dist/` to GitHub Pages.
+#
+# This package is standalone: its only runtime dependencies (react, react-dom)
+# and all dev dependencies are published on npm, so there are NO sibling-repo
+# checkouts / file: links here (unlike @loadscript/chat's ci.yml).
+#
+# ONE-TIME REPO SETTING (required, not per-deploy): Settings → Pages → Build and
+# deployment → Source: "GitHub Actions". Without that flip the artifact upload
+# and deploy jobs have no Pages site to publish to.
+
+name: CI
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+    workflow_dispatch:
+
+# `deploy-pages` needs id-token (OIDC) + pages write; checkout needs read.
+permissions:
+    contents: read
+    pages: write
+    id-token: write
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v5
+
+            - name: Setup Node
+              uses: actions/setup-node@v5
+              with:
+                  node-version: 24
+
+            # No lockfile is committed, so `npm install` rather than `npm ci`.
+            - name: Install dependencies
+              run: npm install
+
+            - name: Typecheck
+              run: npm run typecheck
+
+            - name: Test
+              run: npm test
+
+            - name: Build UI
+              run: npm run build
+
+            # Pages publishing runs only for the branch that may deploy (pushes
+            # to main and manual dispatches on main), so pull requests stop at
+            # the CI checks above. `base: './'` in vite.config.ts makes the
+            # artifact path-agnostic — no per-repo `--base` flag needed.
+            - name: Configure Pages
+              if: github.ref == 'refs/heads/main'
+              uses: actions/configure-pages@v5
+
+            - name: Upload Pages artifact
+              if: github.ref == 'refs/heads/main'
+              uses: actions/upload-pages-artifact@v3
+              with:
+                  path: dist
+
+    deploy:
+        if: github.ref == 'refs/heads/main'
+        runs-on: ubuntu-latest
+        needs: build
+        # One deploy at a time; new pushes cancel in-flight deploys.
+        concurrency:
+            group: pages
+            cancel-in-progress: true
+        environment:
+            name: github-pages
+            url: ${{ steps.deployment.outputs.page_url }}
+        steps:
+            - name: Deploy to GitHub Pages
+              id: deployment
+              uses: actions/deploy-pages@v4
